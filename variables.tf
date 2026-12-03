@@ -58,6 +58,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.automation_certificates : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.automation_certificates : (
         length(v.automation_account_name) > 0
       )
     ])
@@ -71,6 +79,5 @@ EOT
     ])
     error_message = "must be valid base64"
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
